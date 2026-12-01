@@ -1,0 +1,57 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven3'
+        jdk 'JDK17'
+    }
+
+    environment {
+        DOCKER_HUB_USER = 'badi33'
+        IMAGE_NAME      = "${DOCKER_HUB_USER}/frontend-app:latest"
+        NETWORK_NAME    = 'app-network'
+        CONTAINER_NAME  = 'frontend-app'
+    }
+
+    stages {
+        stage('Checkout from GitHub') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/badi-h/4SSA16_HendezBadii.git'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh "docker build -t ${IMAGE_NAME} frontend/"
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'Docker', usernameVariable: 'USERNAME', passwordVariable: 'PASSWORD')]) {
+                    sh 'echo $PASSWORD | docker login -u $USERNAME --password-stdin'
+                    sh "docker push ${IMAGE_NAME}"
+                }
+            }
+        }
+
+        stage('Deploy Frontend') {
+            steps {
+                sh "docker network create ${NETWORK_NAME} || true"
+                sh "docker rm -f ${CONTAINER_NAME} || true"
+                sh "docker run -d --name ${CONTAINER_NAME} --network ${NETWORK_NAME} -p 8082:80 ${IMAGE_NAME}"
+            }
+        }
+
+        stage('Verification') {
+            steps {
+                echo "===== Docker PS ====="
+                sh 'docker ps'
+                echo "===== Frontend Logs ====="
+                sh 'sleep 3'
+                sh "docker logs ${CONTAINER_NAME}"
+            }
+        }
+    }
+}
