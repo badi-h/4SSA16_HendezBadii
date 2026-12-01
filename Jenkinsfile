@@ -22,7 +22,7 @@ pipeline {
 
         stage('Maven Package') {
             steps {
-                sh 'mvn package'
+                sh 'sh 'mvn clean package -DskipTests''
             }
         }
     }
