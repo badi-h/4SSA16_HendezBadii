@@ -10,7 +10,7 @@ pipeline {
         stage('Checkout from GitHub') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/badi-h/4SSA16_HendezBadii'
+                    url: 'https://github.com/badi-h/4SSA16_HendezBadii.git.'
             }
         }
 
