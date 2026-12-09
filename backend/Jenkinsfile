@@ -26,6 +26,25 @@ pipeline {
             }
         }
 
+        // --- SONARQUBE STAGES MOVED HERE ---
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    // Note: If you have a pom.xml, you can just run 'mvn sonar:sonar'
+                    sh 'mvn sonar:sonar -Dsonar.projectKey=backend-app'
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 1, unit: 'HOURS') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+        // -----------------------------------
+
         stage('Docker Build') {
             steps {
                 sh "docker build -t ${IMAGE_NAME} backend/"
@@ -65,26 +84,5 @@ pipeline {
                 sh 'docker logs backend-app'
             }
         }
-
-
-                stage('SonarQube Analysis') {
-                    steps {
-                        withSonarQubeEnv('SonarQube') {
-                            // 'SonarQube' MUST match the name you gave in Jenkins System config
-                            sh 'mvn sonar:sonar -Dsonar.projectKey=backend-app'
-                        }
-                    }
-                }
-
-                stage('Quality Gate') {
-                    steps {
-                        timeout(time: 1, unit: 'HOURS') {
-                            waitForQualityGate abortPipeline: true
-                        }
-                    }
-                }
-
-                
-
     }
 }
