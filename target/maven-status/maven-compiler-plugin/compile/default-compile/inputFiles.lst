@@ -3,6 +3,10 @@ D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\controller\EntrepriseContr
 D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\controller\EquipeController.java
 D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\controller\ProjetController.java
 D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\controller\ProjetDetailleController.java
+D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\dto\EntrepriseDTO.java
+D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\dto\EquipeDTO.java
+D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\dto\ProjetDetailleDTO.java
+D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\dto\ProjetDTO.java
 D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\entity\Entreprise.java
 D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\entity\Equipe.java
 D:\4SSA16_HendezBadii\src\main\java\tn\esprit\backend\entity\Projet.java

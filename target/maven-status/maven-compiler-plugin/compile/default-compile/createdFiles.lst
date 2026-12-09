@@ -9,9 +9,12 @@ tn\esprit\backend\repository\ProjetDetailleRepository.class
 tn\esprit\backend\controller\ProjetDetailleController.class
 tn\esprit\backend\service\impl\EntrepriseServiceImpl.class
 tn\esprit\backend\service\impl\ProjetDetailleServiceImpl.class
+tn\esprit\backend\dto\ProjetDetailleDTO.class
 tn\esprit\backend\entity\Projet.class
+tn\esprit\backend\dto\EquipeDTO.class
 tn\esprit\backend\service\IEquipeService.class
 tn\esprit\backend\entity\Entreprise.class
+tn\esprit\backend\dto\EntrepriseDTO.class
 tn\esprit\backend\service\IEntrepriseService.class
 tn\esprit\backend\service\IProjetDetailleService.class
 tn\esprit\backend\controller\ProjetController.class
@@ -20,6 +23,7 @@ tn\esprit\backend\entity\ProjetDetaille$ProjetDetailleBuilder.class
 tn\esprit\backend\entity\ProjetDetaille.class
 tn\esprit\backend\service\impl\EquipeServiceImpl.class
 tn\esprit\backend\repository\EquipeRepository.class
+tn\esprit\backend\dto\ProjetDTO.class
 tn\esprit\backend\controller\EntrepriseController.class
 tn\esprit\backend\entity\Projet$ProjetBuilder.class
 tn\esprit\backend\repository\EntrepriseRepository.class
